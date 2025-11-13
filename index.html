@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Números Primos, Pares e Impares</title>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0099ff, #66ffcc);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-top: 40px;
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      letter-spacing: 1px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px auto;
+      gap: 25px;
+    }
+
+    .box {
+      background-color: white;
+      border-radius: 12px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h3 {
+      margin-bottom: 10px;
+      border-bottom: 2px solid #0099ff;
+      padding-bottom: 5px;
+      color: #0066cc;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    li {
+      background: #f0f8ff;
+      margin: 4px 0;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    li:hover {
+      background: #d0ebff;
+    }
+
+    .primos h3 { color: #ff3366; border-color: #ff3366; }
+    .pares h3 { color: #33cc33; border-color: #33cc33; }
+    .impares h3 { color: #ff9933; border-color: #ff9933; }
+
+    footer {
+      margin-top: auto;
+      padding: 15px;
+      color: white;
+      background: rgba(0,0,0,0.2);
+      font-size: 14px;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Números del 0 al 100</h1>
+  <p style="color:white;">Clasificación de números: <strong>Primos</strong>, <strong>Pares</strong> e <strong>Impares</strong></p>
+
+  <div class="container">
+    <div class="box primos">
+      <h3>Primos</h3>
+      <ul id="primos"></ul>
+    </div>
+
+    <div class="box pares">
+      <h3>Pares</h3>
+      <ul id="pares"></ul>
+    </div>
+
+    <div class="box impares">
+      <h3>Impares</h3>
+      <ul id="impares"></ul>
+    </div>
+  </div>
+
+  <footer>Hecho con ❤️ en Java y HTML</footer>
+
+  <script>
+    function esPrimo(n) {
+      if (n < 2) return false;
+      if (n === 2) return true;
+      if (n % 2 === 0) return false;
+      for (let i = 3; i <= Math.sqrt(n); i += 2)
+        if (n % i === 0) return false;
+      return true;
+    }
+
+    const primos = [], pares = [], impares = [];
+
+    for (let i = 0; i <= 100; i++) {
+      if (esPrimo(i)) primos.push(i);
+      else if (i % 2 === 0) pares.push(i);
+      else impares.push(i);
+    }
+
+    const mostrar = (id, lista) => {
+      const ul = document.getElementById(id);
+      lista.forEach(n => {
+        const li = document.createElement("li");
+        li.textContent = n;
+        ul.appendChild(li);
+      });
+    }
+
+    mostrar("primos", primos);
+    mostrar("pares", pares);
+    mostrar("impares", impares);
+  </script>
+</body>
+</html>
